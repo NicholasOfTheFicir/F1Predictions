@@ -1,4 +1,3 @@
-<h1>Pronostici F1</h1><p>Sito in costruzione!</p>
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -7,15 +6,57 @@
     <title>F1 Predictions</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <header>
         <div class="logo">🏎️ F1 Predictions</div>
         <nav>
-            <a href="index.html" class="active">Home</a>
-            <a href="#pronostici">Invia Pronostico</a>
+            <a class="active">Home</a>
+            <a href="pronostici.html">Pronostici Passati</a>
+            <a href="inserisci-pronostici.html">Nuovo Pronostico</a>
             <a href="#classifica">Classifica</a>
         </nav>
     </header>
-</body>
 
+    <!-- Sezione Carosello Gran Premi -->
+    <section class="races-carousel-wrapper">
+        <h2 class="section-title">📌 Calendario Gran Premi</h2>
+        <div class="races-carousel" id="racesCarousel">
+            <!-- card inserite dal js -->
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="card leaderboard">
+            <h2>🏆 Classifica Generale</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Giocatore</th>
+                        <th>Punti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Tu</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Gay</td>
+                        <td>0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js" defer></script>
+    <footer>
+        <hr class="footer-divider">
+        <p class="footer-text">Progetto Pronostici F1 © 2026 • Sviluppato da NicFicir</p>
+    </footer>
+</body>
 </html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inserisci Pronostici - F1 Predictions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🏎️ F1 Predictions</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pronostici.html">Pronostici Passati</a>
+            <a class="active">Nuovo Pronostico</a>
+            <a href="index.html#classifica">Classifica</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- MODALE LOGIN GIOCATORE -->
+<section class="card login-card-container" id="loginCard">
+    <h1 class="login-title">SELEZIONA IL TUO PROFILO</h1>
+    <p class="login-subtitle">Scegli chi sta effettuando l'accesso per iniziare il draft</p>
+    
+    <div class="player-select-grid">
+        <button class="btn-player-huge player-peponer" id="selectPeponer">
+            <span class="player-name-f1">PEPONER</span>
+        </button>
+        <button class="btn-player-huge player-nicficir" id="selectNicFicir">
+            <span class="player-name-f1">NICFICIR</span>
+        </button>
+    </div>
+
+    <div class="pass-wrapper" id="passWrapper" style="display: none;">
+        <label for="playerPass" id="passLabel" class="f1-label">INSERISCI PASSWORD</label>
+        <div class="pass-input-group">
+            <input type="password" id="playerPass" placeholder="••••••••">
+            <button class="btn btn-f1-submit" id="btnLogin">ENTRA</button>
+        </div>
+        <p class="error-msg" id="loginError" style="display: none; color: #e74c3c; margin-top: 0.5rem;"></p>
+    </div>
+</section>
+
+        <!-- AREA DRAFT / INTERFACCIA PRONOSTICI -->
+<section class="card" id="draftCard" style="display: none;">
+    <div class="details-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <h2 id="draftRaceTitle">GP DEL BAHRAIN</h2>
+            <p id="turnStatus" class="turn-status-badge">⏳ Attesa turno...</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <!-- Pulsante di Reset completo -->
+            <button type="button" class="btn" id="btnResetDraft" onclick="resetCurrentRaceDraft()" style="background-color: #dc2626; color: white; padding: 0.5rem 0.8rem; font-size: 0.85rem; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                RESET DRAFT
+            </button>
+            <span id="draftUserBadge" class="user-badge"></span>
+        </div>
+    </div>
+
+    <!-- Tabella per l'inserimento dinamico dei pick -->
+    <div class="table-responsive">
+        <table class="predictions-table draft-table">
+            <thead>
+                <tr>
+                    <th class="col-cat">Categoria</th>
+                    <th class="col-player-data border-thick-left player-bg-0">
+                        <div class="player-th-centered">Peponer</div>
+                    </th>
+                    <th class="col-player-data border-thick-left player-bg-1">
+                        <div class="player-th-centered">NicFicir</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody id="draftTableBody">
+                <!-- Generato dinamicamente da JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 1.5rem; text-align: right;">
+        <button class="btn" id="btnSubmitPredictions" style="display: none;">💾 Salva e Concludi Draft</button>
+    </div>
+</section>
+    </main>
+
+    <!-- 1. Librerie Firebase via CDN (Versione Compatibile) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+    <!-- 2. Inizializzazione Firebase con le tue chiavi -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDFsTLXpdTdp2E7p1m7zsKuLXT1AjXJ23U",
+            authDomain: "pronostici-f1.firebaseapp.com",
+            projectId: "pronostici-f1",
+            storageBucket: "pronostici-f1.firebasestorage.app",
+            messagingSenderId: "820121640208",
+            appId: "1:820121640208:web:7b1a318ecb2ca9adf0d995",
+            databaseURL: "https://pronostici-f1-default-rtdb.europe-west1.firebasedatabase.app/" // Verifica l'URL del tuo Realtime Database su Firebase
+        };
+
+        // Inizializza l'app
+        firebase.initializeApp(firebaseConfig);
+  
+        // Crea la variabile globale del database accessibile da draft_3.js
+        window.database = firebase.database();
+    </script>
+    <script src="draft.js" defer></script>
+    <footer>
+        <hr class="footer-divider">
+        <p class="footer-text">Progetto Pronostici F1 © 2026 • Sviluppato da NicFicir</p>
+    </footer>
+</body>
+</html>

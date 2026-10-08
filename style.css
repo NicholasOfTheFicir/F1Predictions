@@ -1,0 +1,1174 @@
+/* Caricamento Font F1 (Formula 1 Display / Titillium Web come fallback) */
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,600;0,700;1,700&display=swap');
+
+@font-face {
+    font-family: 'F1 Regular';
+    src: url('https://raw.githubusercontent.com/f1-fans/f1-fonts/main/Formula1-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'F1 Bold';
+    src: url('https://raw.githubusercontent.com/f1-fans/f1-fonts/main/Formula1-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+:root {
+    --bg-color: #15151e;
+    --card-bg: #1f1f2c;
+    --accent-red: #e10600;
+    --text-color: #fff;
+    --text-muted: #aaa;
+}
+
+body {
+    margin: 0em;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 3px solid var(--accent-red);
+}
+
+/* Se hai un contenitore principale (es. main o container), farlo espandere */
+main, .container {
+    flex: 1;
+}
+
+footer {
+    width: 100%;
+    margin-top: 3rem; /* Distanza dai contenuti sopra */
+    padding-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Linea di separazione orizzontale */
+.footer-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15); /* Linea sottile e semitrasparente */
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+/* Testo del copyright/crediti */
+.footer-text {
+    color: #8a8a9e; /* Grigio chiaro per non appesantire la pagina */
+    font-size: 0.85rem;
+    margin: 0;
+    font-family: inherit;
+}
+
+.logo {
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Titoli con Font F1 */
+h1, h2, h3 {
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--text-color);
+}
+
+nav a.active {
+    color: var(--accent-red);
+    cursor: not-allowed;
+}
+
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent-red);
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+.btn:hover {
+    background-color: #910500;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+th {
+    color: var(--text-color);
+}
+
+/* --- CAROSELLO GRAN PREMI --- */
+.races-carousel-wrapper {
+    width: 100%;
+    margin: 2rem 0;
+    overflow: hidden;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.races-carousel {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: 1.5rem calc(50vw - 160px);
+    scrollbar-width: none;
+}
+
+.races-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+/* Stile Card Singola */
+.race-card {
+    position: relative;
+    flex: 0 0 300px;
+    margin-bottom: 0;
+    opacity: 0.5;
+    transform: scale(0.9);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    overflow: hidden;
+    z-index: 1;
+    text-align: center;
+}
+
+.race-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--flag-url);
+    background-size: cover;
+    background-position: center left;
+    opacity: 0.3;
+    z-index: -1;
+
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 85%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 85%);
+}
+
+/* Card Attiva */
+.race-card.active {
+    opacity: 1;
+    transform: scale(1.05);
+    border-color: var(--accent-red);
+    box-shadow: 0 0 15px rgba(225, 0, 6, 0.4);
+}
+
+/* Stati e Pulsanti */
+.status.open {color: #2ecc71;}
+.status.closed {color: #e74c3c;}
+.status.future {color: var(--text-muted);}
+
+.btn.disabled {
+    background-color: #333;
+    color: #777;
+    cursor: not-allowed;
+}
+
+/*Schede pronostico*/
+.select-wrapper {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.select-wrapper label {
+    font-weight: bold;
+}
+
+.select-wrapper select {
+    background-color: #15151e;
+    color: var(--text-color);
+    border: 1px solid #444;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #333;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.badge-date {
+    background-color: #333;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.predictions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.player-prediction-card {
+    background-color: #15151e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #2a2a38;
+    padding-bottom: 0.6rem;
+}
+
+.player-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.points-badge {
+    background-color: #2ecc71;
+    color: #000;
+    font-weight: bold;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.prediction-section {
+    background-color: #1a1a26;
+    padding: 0.8rem;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-red);
+}
+
+.section-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+
+.section-badge.sprint { color: #f1c40f; }
+.section-badge.main { color: #e10600; }
+.section-badge.extra { color: #9b59b6; }
+
+.prediction-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.prediction-section li {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.prediction-section li:last-child {
+    margin-bottom: 0;
+}
+
+.crazy-prediction {
+    margin-top: 0.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px dashed #333;
+    color: #e67e22;
+}
+
+.no-data {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* --- TABELLA PRONOSTICI PERFETTAMENTE ADATTATA --- */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1rem;
+    border-radius: 8px;
+}
+
+.predictions-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #12121a; 
+    border: 2px solid var(--accent-red);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.predictions-table th, 
+.predictions-table td {
+    padding: 0.6rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid #282836;
+    vertical-align: middle;
+    word-wrap: break-word;
+}
+
+.predictions-table th {
+    background-color: #1a1a26;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    border-bottom: 2px solid var(--accent-red);
+}
+
+/* Bordi verticali di separazione marcati tra un giocatore e l'altro */
+.border-thick-left {
+    border-left: 3px solid #3f3f56 !important;
+}
+
+/* Larghezze proporzionali delle colonne */
+.col-cat {
+    width: 25%;
+}
+
+.col-player-data {
+    width: 30.5%;
+}
+
+.col-status {
+    width: 7%;
+    text-align: center !important;
+    border-left: 1px solid #222230;
+}
+
+.player-th {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+}
+
+.points-badge {
+    background-color: #2ecc71;
+    color: #000;
+    font-weight: bold;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.cat-label {
+    color: #e0e0e0;
+    font-size: 0.88rem;
+}
+
+.pred-value {
+    color: #d1d1e0;
+    font-size: 0.88rem;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 0.15rem 0.3rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.status-pill.pending { background-color: #262636; color: #aaa; }
+.status-pill.success { background-color: #2ecc71; color: #000; }
+.status-pill.fail { background-color: #e74c3c; color: #fff; }
+
+.predictions-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- COLORI SFONDO DEDICATI AI PLAYER (STILE BLU E ROSSO F1) --- */
+
+th.player-bg-0 {
+    background-color: #121e36 !important;
+}
+td.player-bg-0 {
+    background-color: #172440 !important;
+}
+
+th.player-bg-1 {
+    background-color: #361216 !important;
+}
+td.player-bg-1 {
+    background-color: #40171c !important;
+}
+
+th.player-bg-2 { background-color: #2b1f3d !important; }
+td.player-bg-2 { background-color: #33244a !important; }
+
+/* --- BORDI ORIZZONTALI IN TINTA PER OGNI GIOCATORE --- */
+
+td.cat-label {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+td.player-bg-0 {
+    border-bottom: 1px solid rgba(41, 78, 138, 0.4) !important;
+}
+
+td.player-bg-1 {
+    border-bottom: 1px solid rgba(138, 41, 55, 0.4) !important;
+}
+
+td.player-bg-2 {
+    border-bottom: 1px solid rgba(80, 41, 138, 0.4) !important;
+}
+
+.border-thick-left {
+    border-left: 3px solid var(--accent-red) !important;
+}
+
+.col-status {
+    width: 7%;
+    text-align: center !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* --- CENTRATURA COLONNA CATEGORIA E INTESTAZIONI --- */
+td.cat-label, th.col-cat {
+    text-align: center !important;
+}
+
+.player-th-centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* --- RIGA FINALE PUNTEGGIO TOTALE (TFOOT) --- */
+.total-points-row {
+    border-top: 2px solid var(--accent-red, #e10600);
+}
+
+.footer-label {
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    color: var(--accent-red, #e10600);
+}
+
+.footer-points-cell {
+    padding: 0.75rem 0.5rem !important;
+}
+
+.total-points-badge {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    background-color: #2e7d32;
+    color: #ffffff;
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.5px;
+}
+
+/* --- LARGHEZZE COLONNE ED ESITO --- */
+.col-cat { width: 28%; }
+.col-player-data { width: 30%; }
+.col-status { width: 6%; text-align: center !important; }
+
+.cell-center {
+    text-align: center !important;
+}
+
+.raw-prediction-text {
+    font-size: 0.85rem;
+    color: #e0e0e0;
+    line-height: 1.3;
+    display: inline-block;
+    padding: 0.2rem 0.4rem;
+}
+
+/* --- TESSERA RETTANGOLARE CON SFONDO GRADIENTE --- */
+.driver-card {
+    display: inline-block;
+    width: 100%;
+    max-width: 175px;
+    padding: 0.4rem 0.6rem;
+    border-radius: 5px;
+    
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-weight: 700;
+    font-size: 0.80rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    
+    color: #ffffff;
+    text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    
+    border-width: 1.5px;
+    border-style: solid;
+    
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.rand-pos-badge {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.15rem 0.45rem;
+    background-color: var(--accent-red, #e10600);
+    color: #ffffff;
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 0.75rem;
+    border-radius: 3px;
+    vertical-align: middle;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.podium-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    vertical-align: middle;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.p1-badge {
+    background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #aa820a 100%);
+    color: #111111;
+    border: 1px solid #ffe57f;
+}
+
+.p2-badge {
+    background: linear-gradient(135deg, #a0a0a0 0%, #e0e0e0 50%, #787878 100%);
+    color: #111111;
+    border: 1px solid #ffffff;
+}
+
+.p3-badge {
+    background: linear-gradient(135deg, #a05a2c 0%, #cd7f32 50%, #7a3e18 100%);
+    color: #ffffff;
+    border: 1px solid #e09b67;
+}
+
+/* --- STILI DRAFT E LOGIN --- */
+.player-select-buttons {
+    display: flex;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.btn-player {
+    flex: 1;
+    padding: 1rem;
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-player:hover { transform: scale(1.02); }
+
+.player-peponer {
+    background-color: #172440;
+    color: #3b82f6;
+    border-color: #1d4fc7;
+}
+
+.player-nicficir {
+    background-color: #40171c;
+    color: #ef4444;
+    border-color: #cf1128;
+}
+
+.btn-player.selected {
+    border-width: 3px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.pass-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.pass-wrapper input {
+    background-color: #15151e;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 0.6rem;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.turn-status-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+    background-color: #2a2a38;
+}
+
+.turn-status-badge.my-turn {
+    background-color: #2e7d32;
+    color: #fff;
+}
+
+.turn-status-badge.waiting {
+    background-color: #c0392b;
+    color: #fff;
+}
+
+.draft-select {
+    width: 100%;
+    background-color: #15151e;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 0.4rem;
+    border-radius: 4px;
+}
+
+.draft-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.user-badge {
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.login-card-container {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+}
+
+.login-title {
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.login-subtitle {
+    color: #8a8a9e;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.player-select-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.btn-player-huge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+    border-radius: 12px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-player-huge:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.player-name-f1 {
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.player-team-tag {
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.player-peponer {
+    background: linear-gradient(135deg, #0d1b2a 0%, #172440 100%);
+    color: #3b82f6;
+    border-color: #1d4fc7;
+}
+
+.player-peponer:hover, .player-peponer.selected {
+    border-color: #60a5fa;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.player-nicficir {
+    background: linear-gradient(135deg, #2b0b0e 0%, #40171c 100%);
+    color: #ef4444;
+    border-color: #cf1128;
+}
+
+.player-nicficir:hover, .player-nicficir.selected {
+    border-color: #f87171;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+.pass-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.f1-label {
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: #ccc;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.pass-input-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pass-input-group input {
+    flex: 1;
+    background-color: #15151e;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 0.8rem;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.btn-f1-submit {
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.8rem 1.5rem;
+}
+
+.draft-table .col-cat {
+    width: 30%;
+}
+
+.draft-table .col-player-data {
+    width: 35%;
+}
+
+.draft-input {
+    width: 90%;
+    background-color: #15151e;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+.draft-input:focus {
+    outline: none;
+    border-color: var(--accent-red);
+}
+
+.draft-select {
+    width: 90%;
+    background-color: #15151e;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   STILI CUSTOM DROPDOWN (DRIVER CARDS) - CORRETTO ED ESENTE DA TAGLI
+   ========================================================================== */
+
+#draftTableBody td,
+.pred-value,
+.table-responsive,
+.draft-table-container,
+.predictions-table {
+    overflow: visible !important;
+}
+
+.custom-select-wrapper {
+    position: relative;
+    user-select: none;
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+/* Trigger di selezione base */
+.custom-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: #15151e;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    min-height: 38px;
+    box-sizing: border-box;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+/* Freccetta a destra solo quando NON c'è nulla di selezionato */
+.custom-select-trigger::after {
+    content: "▼";
+    font-size: 0.70rem;
+    position: absolute;
+    right: 10px;
+    color: #888;
+}
+
+/* Quando il pilota/scuderia è selezionato: rimuove sfondi, bordi scuri e freccetta */
+.custom-select-wrapper.has-selection .custom-select-trigger {
+    background: transparent !important;
+    border: none !important;
+}
+
+.custom-select-wrapper.has-selection .custom-select-trigger::after {
+    display: none;
+}
+
+.selected-value {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+/* Menu a tendina fluttuante fisso sullo schermo */
+.custom-options {
+    position: fixed !important;
+    display: none;
+    transform: translateX(-50%);
+    width: 230px;
+    background-color: #12151e;
+    border: 2px solid var(--accent-red, #e10600);
+    border-radius: 8px;
+    max-height: 360px;
+    overflow-y: auto !important;
+    z-index: 999999 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.95);
+    padding: 6px;
+    box-sizing: border-box;
+}
+
+.custom-select-wrapper.open .custom-options {
+    display: block;
+}
+
+.custom-option {
+    padding: 3px 0;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.custom-option:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.custom-opt-group-label {
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 0.75rem;
+    color: #aaa;
+    padding: 6px 4px 2px 4px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #333;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+/* Tessere rettangolari dei piloti/scuderie */
+.driver-card-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.6rem;
+    border-radius: 5px;
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+}
+
+.driver-card-option.default-card {
+    background: #2a2e3d;
+    border: 1px solid #444;
+    color: #aaa;
+}
+
+/* Allineamento contenitore genitore */
+.cat-label strong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* Badge Rosso PX e Pulsante Dado condividono le STESSE identiche dimensioni di base */
+.rand-pos-badge,
+.btn-dice-extract {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    min-width: 32px;
+    padding: 0 0.45rem;
+    background-color: var(--accent-red, #e10600);
+    color: #ffffff;
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 4px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    line-height: 1;
+    margin: 0;
+}
+
+.btn-dice-extract {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-dice-extract:hover {
+    background-color: #ff1e18;
+    transform: scale(1.08);
+}
+
+/* Wrapper interno per l'emoji del dado: la scala e la centra per non alterare l'altezza della linea */
+.dice-emoji {
+    font-size: 0.80rem;
+    line-height: 1;
+    display: inline-block;
+    transform: translateY(-0.5px); /* Micro-aggiustamento ottico verticale per l'emoji */
+}
+
+/* Animazione fluida di comparsa del badge al click */
+.rand-pos-badge.pulse-anim {
+    animation: badgePop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes badgePop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Wrapper per la Random Lucky Driver Card */
+.lucky-driver-wrapper {
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 38px;
+}
+
+/* Pulsante Estrai Pilota (stesse dimensioni e stile del trigger Custom Select) */
+.btn-lucky-extract {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 38px;
+    padding: 0 0.8rem;
+    background-color: var(--accent-red, #e10600);
+    color: #ffffff;
+    font-family: 'F1 Bold', 'Titillium Web', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    cursor: pointer;
+    box-sizing: border-box;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+}
+
+.btn-lucky-extract:hover {
+    background-color: #ff1e18;
+    transform: scale(1.02);
+}
+
+/* Formattazione Badge Pilota una volta estratto */
+.lucky-driver-wrapper .driver-card-option {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+/* --- REGOLAZIONI E SPUNTE STILE EXCEL --- */
+.excel-check-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.excel-tick {
+    font-size: 1.15rem;
+    color: #555;
+    user-select: none;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.excel-tick.active {
+    color: #2ecc71;
+    font-weight: bold;
+    transform: scale(1.15);
+}
+
+.excel-box {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    accent-color: var(--accent-red);
+}
+
+/* Modale Overlay Login Admin */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.82);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.modal-content {
+    max-width: 480px;
+    width: 90%;
+}
+
+/* Stile e Hover per il pulsante Modifica Esiti */
+#btnAdminEdit {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#btnAdminEdit:hover {
+    background-color: #5c0f16 !important;
+    border-color: #ef4444 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(207, 17, 40, 0.3);
+}

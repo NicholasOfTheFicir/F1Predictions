@@ -1,0 +1,210 @@
+
+[
+  {
+    "title": "GP d'Australia",
+    "location": "Melbourne",
+    "date": "2026-03-08",
+    "displayDate": "08/03/26",
+    "flagUrl": "https://flagcdn.com/w640/au.png",
+    "isSprint": false,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP della Cina",
+    "location":	"Shanghai",
+    "date": "2026-03-15",
+    "displayDate": "15/03/26",
+    "flagUrl": "https://flagcdn.com/w640/cn.png",
+    "isSprint": true,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP del Giappone",
+    "location":	"Suzuka",
+    "date": "2026-03-29",
+    "displayDate": "29/03/26",
+    "flagUrl": "https://flagcdn.com/w640/jp.png",
+    "isSprint": false,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP di Miami",
+    "location":	"Miami Gardens",
+    "date": "2026-05-03",
+    "displayDate": "3/05/26",
+    "flagUrl": "https://flagcdn.com/w640/us.png",
+    "isSprint": true,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP del Canada",
+    "location":	"Montréal",
+    "date": "2026-05-24",
+    "displayDate": "24/05/26",
+    "flagUrl": "https://flagcdn.com/w640/ca.png",
+    "isSprint": true,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP di Monaco",
+    "location":	"Monte Carlo",
+    "date": "2026-06-07",
+    "displayDate": "07/06/26",
+    "flagUrl": "https://flagcdn.com/w640/mc.png",
+    "isSprint": false,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP di Barcellona-Catalogna",
+    "location":	"Barcelona",
+    "date": "2026-06-14",
+    "displayDate": "14/06/26",
+    "flagUrl": "https://flagcdn.com/w640/es.png",
+    "isSprint": false,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP d'Austria",
+    "location":	"Spielberg",
+    "date": "2026-06-28",
+    "displayDate": "28/06/26",
+    "flagUrl": "https://flagcdn.com/w640/at.png",
+    "isSprint": false,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP della Gran Bretagna",
+    "location":	"Siverstone",
+    "date": "2026-07-05",
+    "displayDate": "05/07/26",
+    "flagUrl": "https://flagcdn.com/w640/gb.png",
+    "isSprint": true,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP del Belgio",
+    "location":	"Spa-Francorchamps",
+    "date": "2026-07-19",
+    "displayDate": "19/07/26",
+    "flagUrl": "https://flagcdn.com/w640/be.png",
+    "isSprint": false,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP d'Ungheria",
+    "location":	"Budapest",
+    "date": "2026-07-26",
+    "displayDate": "26/07/26",
+    "flagUrl": "https://flagcdn.com/w640/hu.png",
+    "isSprint": false,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP d'Olanda",
+    "location":	"Zandvoort",
+    "date": "2026-08-23",
+    "displayDate": "23/08/26",
+    "flagUrl": "https://flagcdn.com/w640/nl.png",
+    "isSprint": true,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP d'Italia",
+    "location":	"Monza",
+    "date": "2026-09-06",
+    "displayDate": "06/09/26",
+    "flagUrl": "https://flagcdn.com/w640/it.png",
+    "isSprint": false,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP di Spagna",
+    "location":	"Madrid",
+    "date": "2026-09-13",
+    "displayDate": "13/09/26",
+    "flagUrl": "https://flagcdn.com/w640/es.png",
+    "isSprint": false,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP d'Azerbaigian",
+    "location":	"Baku",
+    "date": "2026-09-26",
+    "displayDate": "26/09/26",
+    "flagUrl": "https://flagcdn.com/w640/az.png",
+    "isSprint": false,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP del Bahrein in Malesia",
+    "location":	"Kuala Lumpur",
+    "date": "2026-10-04",
+    "displayDate": "04/10/26",
+    "flagUrl": "https://flagcdn.com/w640/bh.png",
+    "isSprint": false,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP di Singapore",
+    "location":	"Marina Bay",
+    "date": "2026-10-11",
+    "displayDate": "11/10/26",
+    "flagUrl": "https://flagcdn.com/w640/sg.png",
+    "isSprint": true,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP degli Stati Uniti",
+    "location":	"Austin",
+    "date": "2026-10-25",
+    "displayDate": "25/10/26",
+    "flagUrl": "https://flagcdn.com/w640/us.png",
+    "isSprint": false,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP del Messico",
+    "location":	"Mexico City",
+    "date": "2026-11-01",
+    "displayDate": "01/11/26",
+    "flagUrl": "https://flagcdn.com/w640/mx.png",
+    "isSprint": false,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP del Brasile",
+    "location":	"São Paulo",
+    "date": "2026-11-08",
+    "displayDate": "08/11/26",
+    "flagUrl": "https://flagcdn.com/w640/br.png",
+    "isSprint": false,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP di Las Vegas",
+    "location":	"Las Vegas",
+    "date": "2026-11-22",
+    "displayDate": "22/11/26",
+    "flagUrl": "https://flagcdn.com/w640/us.png",
+    "isSprint": false,
+    "firstPlayer": "Peponer"
+  },
+  {
+    "title": "GP del Qatar",
+    "location":	"Lusail",
+    "date": "2026-11-29",
+    "displayDate": "29/11/26",
+    "flagUrl": "https://flagcdn.com/w640/qa.png",
+    "isSprint": false,
+    "firstPlayer": "NicFicir"
+  },
+  {
+    "title": "GP di Abu Dhabi",
+    "location":	"Yas Marina",
+    "date": "2026-12-06",
+    "displayDate": "06/12/26",
+    "flagUrl": "https://flagcdn.com/w640/ae.png",
+    "isSprint": false,
+    "firstPlayer": "Peponer"
+  }
+]
