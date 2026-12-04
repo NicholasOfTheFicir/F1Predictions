@@ -1,19 +1,32 @@
-const db = firebase.database();
-
 const PASSWORDS = {
     "Peponer": "pepinz",
     "NicFicir": "nickir"
 };
 
+const CATEGORIES = [
+    { key: "good-surp", label: "Good Surprise", doubleCheck: true },
+    { key: "big-flop", label: "Big Flop", doubleCheck: true },
+    { key: "pole-sprint", label: "Pole Sprint", isSprint: true },
+    { key: "sprint-winner", label: "Sprint Winner", isSprint: true },
+    { key: "pole", label: "Pole Position" },
+    { key: "p3", badgeClass: "p3-badge", badgeText: "P3" },
+    { key: "p2", badgeClass: "p2-badge", badgeText: "P2" },
+    { key: "p1", badgeClass: "p1-badge", badgeText: "P1" },
+    { key: "p-rand", label: "P-Random", doubleCheck: true },
+    { key: "crazy-pred", label: "Crazy Prediction" },
+    { key: "rand-lucky", label: "Random Lucky Driver" }
+];
+
 let isEditMode = false;
-let currentAdminUser = null;
 let currentRaceId = null;
 let currentRaceObj = null;
-let currentPredictions = null;
-let currentResults = {};
+let currentRaceRef = null;
+let selectedModalPlayer = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
     const raceSelect = document.getElementById("raceSelect");
+    const btnPrevRace = document.getElementById("btnPrevRace");
+    const btnNextRace = document.getElementById("btnNextRace");
     const predictionDetails = document.getElementById("predictionDetails");
     const selectedRaceTitle = document.getElementById("selectedRaceTitle");
     const selectedRaceDate = document.getElementById("selectedRaceDate");
@@ -22,6 +35,28 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let races = [];
     let drivers = [];
+
+    function updateNavButtons() {
+        if (!btnPrevRace || !btnNextRace) return;
+        const idx = raceSelect.selectedIndex;
+        // L'indice 0 è "-- Seleziona un Gran Premio --", quindi il primo GP è all'indice 1
+        btnPrevRace.disabled = idx <= 1;
+        btnNextRace.disabled = idx >= races.length || races.length === 0;
+    }
+
+    btnPrevRace?.addEventListener("click", () => {
+        if (raceSelect.selectedIndex > 1) {
+            raceSelect.selectedIndex -= 1;
+            raceSelect.dispatchEvent(new Event("change"));
+        }
+    });
+
+    btnNextRace?.addEventListener("click", () => {
+        if (raceSelect.selectedIndex < races.length) {
+            raceSelect.selectedIndex += 1;
+            raceSelect.dispatchEvent(new Event("change"));
+        }
+    });
 
     try {
         const [racesRes, driversRes] = await Promise.all([
@@ -40,13 +75,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         races.forEach(race => {
             const option = document.createElement("option");
-            const raceId = getRaceId(race);
-            option.value = raceId;
+            option.value = getRaceId(race);
             option.textContent = `${race.title} (${race.date || race.displayDate})`;
             raceSelect.appendChild(option);
         });
 
-        // Controlla il parametro URL ?gp=
         const urlParams = new URLSearchParams(window.location.search);
         const gpParam = urlParams.get("gp");
 
@@ -59,12 +92,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         }
 
+        updateNavButtons();
+
         raceSelect.addEventListener("change", (e) => {
             const selectedId = e.target.value;
+            updateNavButtons();
+
             if (selectedId) {
                 const raceObj = races.find(r => getRaceId(r) === selectedId);
                 caricaGara(selectedId, raceObj, drivers);
             } else {
+                if (currentRaceRef) currentRaceRef.off();
                 predictionDetails.style.display = "none";
             }
         });
@@ -72,17 +110,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (err) {
         console.error("Errore nel caricamento dei dati:", err);
         raceSelect.innerHTML = '<option value="">Errore nel caricamento gare</option>';
-    }
-
-    function getRaceId(race) {
-        if (!race) return "australia";
-        if (race.id) return race.id;
-        return race.title
-            .toLowerCase()
-            .replace(/^gp\s+(d'|della\s+|del\s+|di\s+|degli\s+)?/, '')
-            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/^-+|-+$/g, '');
+        updateNavButtons();
     }
 
     if (btnAdminEdit) {
@@ -107,60 +135,32 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function ascoltaPronosticiFirebase(raceId, raceObj, driversList) {
-    const raceRef = db.ref('races/' + raceId);
-
-    raceRef.on('value', async (snapshot) => {
-        const data = snapshot.val() || {};
-
-        if (raceObj) {
-            selectedRaceTitle.textContent = raceObj.title;
-            selectedRaceDate.textContent = raceObj.date || raceObj.displayDate || "";
+        if (currentRaceRef) {
+            currentRaceRef.off();
         }
 
-        currentPredictions = data.predictions || {};
-        currentResults = data.results || {};
+        currentRaceRef = db.ref(`races/${raceId}`);
+        currentRaceRef.on("value", (snapshot) => {
+            const data = snapshot.val() || {};
 
-        // Se non ci sono risultati salvati a mano, invoca OpenF1 e ATTENDE la risposta prima di renderizzare
-        if (!data.results && raceObj && typeof OpenF1Service !== "undefined") {
-            try {
-                const autoRes = await OpenF1Service.computeAutomaticResults(raceObj, currentPredictions, data.randomPosition, driversList);
-                if (autoRes && Object.keys(autoRes).length > 0) {
-                    currentResults = autoRes;
-                }
-            } catch (e) {
-                console.error("Errore durante l'elaborazione OpenF1:", e);
+            if (raceObj) {
+                selectedRaceTitle.textContent = raceObj.title;
+                selectedRaceDate.textContent = raceObj.date || raceObj.displayDate || "";
             }
-        }
 
-        // Renderizza la tabella SOLO ADESSO che currentResults è aggiornato
-        if (data.predictions) {
-            renderPredictionTable(data.predictions, data.randomPosition, driversList, currentResults);
-        } else {
-            predictionsGrid.innerHTML = "<p class='no-data'>Nessun pronostico registrato per questo GP.</p>";
-        }
+            if (data.predictions) {
+                renderPredictionTable(data.predictions, data.randomPosition, driversList, data.results || {}, data.scores);
+            } else {
+                predictionsGrid.innerHTML = "<p class='no-data'>Nessun pronostico registrato per questo GP.</p>";
+            }
 
-        predictionDetails.style.display = "block";
-    });
-}
+            predictionDetails.style.display = "block";
+        });
+    }
 
-    function renderPredictionTable(predictions, randomPosition, driversList, results) {
+    function renderPredictionTable(predictions, randomPosition, driversList, results, savedScores) {
         const players = ["Peponer", "NicFicir"];
-
-        const categories = [
-            { key: "good-surp", label: "Good Surprise", doubleCheck: true },
-            { key: "big-flop", label: "Big Flop", doubleCheck: true },
-            { key: "pole-sprint", label: "Pole Sprint", isSprint: true },
-            { key: "sprint-winner", label: "Sprint Winner", isSprint: true },
-            { key: "pole", label: "Pole Position" },
-            { key: "p3", badgeClass: "p3-badge", badgeText: "P3" },
-            { key: "p2", badgeClass: "p2-badge", badgeText: "P2" },
-            { key: "p1", badgeClass: "p1-badge", badgeText: "P1" },
-            { key: "p-rand", label: "P-Random", doubleCheck: true },
-            { key: "crazy-pred", label: "Crazy Prediction" },
-            { key: "rand-lucky", label: "Random Lucky Driver" }
-        ];
-
-        let pointsTotal = { "Peponer": 0, "NicFicir": 0 };
+        const pointsTotal = { "Peponer": 0, "NicFicir": 0 };
 
         let tableHTML = `
             <div class="table-responsive">
@@ -179,54 +179,46 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <tbody>
         `;
 
-        categories.forEach(cat => {
+        CATEGORIES.forEach(cat => {
             if (cat.isSprint) {
-                const hasSprintData = players.some(pName => predictions[cat.key] && predictions[cat.key][pName]);
+                const hasSprintData = players.some(pName => predictions[cat.key]?.[pName]);
                 if (!hasSprintData) return;
             }
 
             let categoryLabel = cat.label || "";
-
             if (cat.badgeClass) {
                 categoryLabel = `<span class="podium-badge ${cat.badgeClass}">${cat.badgeText}</span>`;
             } else if (cat.key === "p-rand" && randomPosition) {
                 categoryLabel = `${cat.label} <span class="rand-pos-badge">P${randomPosition}</span>`;
             }
 
-            tableHTML += `<tr>`;
-            tableHTML += `<td class="cat-label"><strong>${categoryLabel}</strong></td>`;
+            tableHTML += `<tr><td class="cat-label"><strong>${categoryLabel}</strong></td>`;
 
             players.forEach((pName, index) => {
-                const value = (predictions[cat.key] && predictions[cat.key][pName]) ? predictions[cat.key][pName] : "-";
+                const value = predictions[cat.key]?.[pName] || "-";
                 const badgeHTML = createDriverBadge(value, driversList);
 
-                const resVal = (results && results[cat.key] && results[cat.key][pName]) 
-                    ? results[cat.key][pName] 
-                    : { check1: false, check2: false };
-
+                const resVal = results[cat.key]?.[pName] || { check1: false, check2: false };
                 if (resVal.check1) pointsTotal[pName] += 1;
                 if (resVal.check2) pointsTotal[pName] += 1;
 
-                let tickHTML = "";
-                if (isEditMode) {
-                    tickHTML = `
+                const tickHTML = isEditMode
+                    ? `
                         <div class="excel-check-group">
-                            <input type="checkbox" class="excel-box" ${resVal.check1 ? 'checked' : ''} 
+                            <input type="checkbox" class="excel-box" ${resVal.check1 ? "checked" : ""}
                                    onchange="updateResultCheck('${cat.key}', '${pName}', 1, this.checked)">
                             ${cat.doubleCheck ? `
-                                <input type="checkbox" class="excel-box" ${resVal.check2 ? 'checked' : ''} 
+                                <input type="checkbox" class="excel-box" ${resVal.check2 ? "checked" : ""}
                                        onchange="updateResultCheck('${cat.key}', '${pName}', 2, this.checked)">
-                            ` : ''}
+                            ` : ""}
                         </div>
-                    `;
-                } else {
-                    tickHTML = `
+                    `
+                    : `
                         <div class="excel-check-group">
-                            <span class="excel-tick ${resVal.check1 ? 'active' : ''}">${resVal.check1 ? '☑' : '☐'}</span>
-                            ${cat.doubleCheck ? `<span class="excel-tick ${resVal.check2 ? 'active' : ''}">${resVal.check2 ? '☑' : '☐'}</span>` : ''}
+                            <span class="excel-tick ${resVal.check1 ? "active" : ""}">${resVal.check1 ? "☑" : "☐"}</span>
+                            ${cat.doubleCheck ? `<span class="excel-tick ${resVal.check2 ? "active" : ""}">${resVal.check2 ? "☑" : "☐"}</span>` : ""}
                         </div>
                     `;
-                }
 
                 tableHTML += `<td class="pred-value border-thick-left player-bg-${index} cell-center">${badgeHTML}</td>`;
                 tableHTML += `<td class="col-status player-bg-${index}">${tickHTML}</td>`;
@@ -235,8 +227,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             tableHTML += `</tr>`;
         });
 
-        // Salva Punteggi Totali calcolati su Firebase
-        if (currentRaceId) {
+        if (currentRaceId && (!savedScores || savedScores.Peponer !== pointsTotal.Peponer || savedScores.NicFicir !== pointsTotal.NicFicir)) {
             db.ref(`races/${currentRaceId}/scores`).set(pointsTotal);
         }
 
@@ -273,14 +264,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         let colors = null;
 
         if (isTeam) {
-            const teamDriver = driversList.find(d => d.team && d.team.toLowerCase() === displayName.toLowerCase());
+            const teamDriver = driversList.find(d => d.team?.toLowerCase() === displayName.toLowerCase());
             if (teamDriver) colors = teamDriver.colors;
         } else {
-            const driverObj = driversList.find(d => d.name && d.name.toLowerCase() === displayName.toLowerCase());
+            const driverObj = driversList.find(d => d.name?.toLowerCase() === displayName.toLowerCase());
             if (driverObj) {
                 colors = driverObj.colors;
             } else {
-                const teamDriver = driversList.find(d => d.team && d.team.toLowerCase() === displayName.toLowerCase());
+                const teamDriver = driversList.find(d => d.team?.toLowerCase() === displayName.toLowerCase());
                 if (teamDriver) {
                     colors = teamDriver.colors;
                     isTeam = true;
@@ -302,12 +293,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 function updateResultCheck(catKey, player, boxIndex, isChecked) {
     if (!currentRaceId) return;
-    const keyPath = `races/${currentRaceId}/results/${catKey}/${player}/check${boxIndex}`;
-    db.ref(keyPath).set(isChecked);
+    db.ref(`races/${currentRaceId}/results/${catKey}/${player}/check${boxIndex}`).set(isChecked);
 }
 
 function openLoginModal() {
+    selectedModalPlayer = null;
     const modal = document.getElementById("loginModal");
+    const wrapper = document.getElementById("modalPassWrapper");
+    const passInput = document.getElementById("modalPlayerPass");
+    const err = document.getElementById("modalLoginError");
+
+    if (wrapper) wrapper.style.display = "none";
+    if (passInput) passInput.value = "";
+    if (err) err.style.display = "none";
     if (modal) modal.style.display = "flex";
 }
 
@@ -316,37 +314,40 @@ function closeLoginModal() {
     if (modal) modal.style.display = "none";
 }
 
-document.getElementById("modalSelectPeponer")?.addEventListener("click", () => {
-    selectModalPlayer("Peponer");
-});
-
-document.getElementById("modalSelectNicFicir")?.addEventListener("click", () => {
-    selectModalPlayer("NicFicir");
-});
-
-let selectedModalPlayer = null;
-function selectModalPlayer(p) {
-    selectedModalPlayer = p;
+function selectModalPlayer(player) {
+    selectedModalPlayer = player;
     const label = document.getElementById("modalPassLabel");
     const wrapper = document.getElementById("modalPassWrapper");
-    if (label) label.textContent = `PASSWORD PER ${p.toUpperCase()}:`;
+    const passInput = document.getElementById("modalPlayerPass");
+    const err = document.getElementById("modalLoginError");
+
+    if (label) label.textContent = `PASSWORD PER ${player.toUpperCase()}:`;
     if (wrapper) wrapper.style.display = "block";
+    if (err) err.style.display = "none";
+    if (passInput) {
+        passInput.value = "";
+        passInput.focus();
+    }
 }
+
+document.getElementById("modalSelectPeponer")?.addEventListener("click", () => selectModalPlayer("Peponer"));
+document.getElementById("modalSelectNicFicir")?.addEventListener("click", () => selectModalPlayer("NicFicir"));
+document.getElementById("modalBtnCancel")?.addEventListener("click", closeLoginModal);
 
 document.getElementById("modalBtnLogin")?.addEventListener("click", () => {
     const passInput = document.getElementById("modalPlayerPass");
     const pass = passInput ? passInput.value.trim() : "";
-    
+
     if (selectedModalPlayer && PASSWORDS[selectedModalPlayer] === pass) {
         isEditMode = true;
         closeLoginModal();
+
         const adminBadge = document.getElementById("adminBadge");
         const btnAdminEdit = document.getElementById("btnAdminEdit");
         if (adminBadge) adminBadge.style.display = "inline-block";
         if (btnAdminEdit) btnAdminEdit.textContent = "SALVA MODIFICHE";
-        
-        const event = new Event("change");
-        document.getElementById("raceSelect").dispatchEvent(event);
+
+        document.getElementById("raceSelect").dispatchEvent(new Event("change"));
     } else {
         const err = document.getElementById("modalLoginError");
         if (err) {
@@ -356,7 +357,6 @@ document.getElementById("modalBtnLogin")?.addEventListener("click", () => {
     }
 });
 
-// Permette di inviare la password premendo INVIO sulla tastiera nella modale admin
 document.getElementById("modalPlayerPass")?.addEventListener("keypress", (e) => {
     if (e.key === "Enter") {
         document.getElementById("modalBtnLogin")?.click();

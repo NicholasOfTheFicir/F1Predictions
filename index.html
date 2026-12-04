@@ -18,16 +18,13 @@
         </nav>
     </header>
 
-    <!-- Sezione Carosello Gran Premi -->
     <section class="races-carousel-wrapper">
         <h2 class="section-title">📌 Calendario Gran Premi</h2>
-        <div class="races-carousel" id="racesCarousel">
-            <!-- card inserite dal js -->
-        </div>
+        <div class="races-carousel" id="racesCarousel"></div>
     </section>
 
     <main class="container">
-        <section class="card leaderboard">
+        <section class="card leaderboard" id="classifica">
             <h2>🏆 Classifica Generale</h2>
             <table>
                 <thead>
@@ -37,15 +34,15 @@
                         <th>Punti</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="leaderboardBody">
                     <tr>
                         <td>1</td>
-                        <td>Tu</td>
+                        <td><strong>Peponer</strong></td>
                         <td>0</td>
                     </tr>
                     <tr>
                         <td>2</td>
-                        <td>Gay</td>
+                        <td><strong>NicFicir</strong></td>
                         <td>0</td>
                     </tr>
                 </tbody>
@@ -53,10 +50,14 @@
         </section>
     </main>
 
-    <script src="script.js" defer></script>
     <footer>
         <hr class="footer-divider">
         <p class="footer-text">Progetto Pronostici F1 © 2026 • Sviluppato da NicFicir</p>
     </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

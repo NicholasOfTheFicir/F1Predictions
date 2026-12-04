@@ -19,6 +19,7 @@
   { "id": "oliver-bearman", "name": "Oliver Bearman", "name_acronym": "BEA", "driver_number":	87, "type": "driver", "team": "Haas", "colors": ["#4d5154", "#888d91"] },
   { "id": "oscar-piastri", "name": "Oscar Piastri", "name_acronym": "PIA", "driver_number":	81, "type": "driver", "team": "McLaren", "colors": ["#893600", "#e26a09"] },
   { "id": "pierre-gasly", "name": "Pierre Gasly", "name_acronym": "GAS", "driver_number":	10, "type": "driver", "team": "Alpine", "colors": ["#0074b1", "#d65195"] },
+  { "id": "rafael-camara", "name": "Rafael Camara", "name_acronym": "CAM", "driver_number":	50, "type": "driver", "team": "Haas", "colors": ["#4d5154", "#888d91"] },
   { "id": "sergio-perez", "name": "Sergio Perez", "name_acronym": "PER", "driver_number":	11, "type": "driver", "team": "Cadillac", "colors": ["#624249", "#7d6f6f"] },
   { "id": "valtteri-bottas", "name": "Valtteri Bottas", "name_acronym": "BOT", "driver_number":	77, "type": "driver", "team": "Cadillac", "colors": ["#624249", "#7d6f6f"] },
   { "id": "yuki-tsunoda", "name": "Yuki Tsunoda", "name_acronym": "TSU", "driver_number":	22, "type": "driver", "team": "Racing Bulls", "colors": ["#2049a9", "#5f85e7"] },
